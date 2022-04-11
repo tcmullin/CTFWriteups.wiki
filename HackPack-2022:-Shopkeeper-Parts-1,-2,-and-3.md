@@ -352,3 +352,9 @@ Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to dis
 ![](https://github.com/tcmullin/CTFWriteups/blob/main/images/ShopkeepExploitPart2.JPG)
 
 **Step 6:** Purchase The Key to the Flag and view the inventory to receive the flag.
+
+# Shopkeeper: Part 3
+
+## Shopkeeper: Part 3 Summary
+
+Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level2. After looking at this function, I noticed that the user must have exactly 19 coins.
