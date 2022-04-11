@@ -345,10 +345,10 @@ Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to dis
 
 **Step 4:** After looking at the code, the bug was found in the buying portion of the Shopkeeper. The user is able to enter a character that has a value less than zero on the ASCII table.
 
-![]()
+![](https://github.com/tcmullin/CTFWriteups/blob/main/images/ShopkeepPart2.JPG)
 
 **Step 5:** To exploit the bug, navigate to the buy menu, select Oranges, and then enter a space character as the amount. This will leave the following in the users inventory: 
 
-![]()
+![](https://github.com/tcmullin/CTFWriteups/blob/main/images/ShopkeepExploitPart2.JPG)
 
 **Step 6:** Purchase The Key to the Flag and view the inventory to receive the flag.
