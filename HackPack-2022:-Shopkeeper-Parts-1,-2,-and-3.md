@@ -359,7 +359,7 @@ Purchase The Key to the Flag and view the inventory to receive the flag.
 
 ## Shopkeeper: Part 3 Summary
 
-Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level2. After looking at this function, I noticed that the user must have exactly 19 coins after reading the flag obtained from part 2. The time is then printed and used to seed the ```rand()``` function. This will allow us to "predict the future" and know exactly what the gambler will choose as his guess from 0-9. The gambler will ask for the amount the user should bet then the user's guess, but the code does not discard the newline character, so the user must put all bet values and guesses one after another on the first "How much would you like to bet?" prompt. The next issue of note is that the user will need more than 55 coins to obtain the flag. Using "9" for the amount to bet and the generated list of random values we can make 4 bets and guesses to print the flag.
+Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level2. After looking at this function, I noticed that the user must have exactly 19 coins after reading the flag obtained from part 2, the exploit for Part 2 must be used to achieve this. The time is then printed and used to seed the ```rand()``` function. This will allow us to "predict the future" and know exactly what the gambler will choose as his guess from 0-9. The gambler will ask for the amount the user should bet then the user's guess, but the code does not discard the newline character, so the user must put all bet values and guesses one after another on the first "How much would you like to bet?" prompt. The next issue of note is that the user will need more than 55 coins to obtain the flag. Using "9" for the amount to bet and the generated list of random values we can make 4 bets and guesses to print the flag.
 
 ## Shopkeeper Part 3 Walkthrough
 
@@ -370,11 +370,13 @@ The Level2 function seemed to have functionality that was not reached during exe
 To obtain 119 coins by exploiting the bug used to previously obtain The Key to the Flag, the user must find a way to buy and sell a combination of oranges and apples using a single character each time. The solution I found was the following:
 
 Buy ' ' worth of oranges (0x20 - 0x30 = -0x10, or -16 in base 10)
+
 Buy '-' worth of oranges (0x2D - 0x30 = -0x03, or -3 in base 10)
 
 At this point the user has -19 oranges and 124 gold coins.
 
 Buy 3 Apples
+
 Sell 1 Apple
 
 This will leave the user with 119 gold coins. Perfect! This is what we need to reach the gambler.
