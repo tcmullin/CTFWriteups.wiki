@@ -8,5 +8,7 @@ This was a medium difficulty, ```rev``` challenge, and was the second apk revers
 
 ## 3T 3ND UR HOM3 Walkthrough
 
-In order to inspect the code given in the totallynotinvasion.apk, I used [jadx](https://github.com/skylot/jadx). This will turn the apk into Java code.
+In order to inspect the code given in the totallynotinvasion.apk, I used [jadx](https://github.com/skylot/jadx). This will turn the apk into Java code. To begin inspection, the _Main Activity_ class is where the program functionality is implemented.
+
+Looking through the function _getInput()_
 
