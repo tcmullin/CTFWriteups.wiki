@@ -337,24 +337,77 @@ Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to dis
 
 ## Shopkeeper Part 2 Walkthrough
 
-**Step 1:** Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I examined the function titles in the Symbol Tree window to find interesting function names. 
+Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I examined the function titles in the Symbol Tree window to find interesting function names. 
 
-**Step 2:** The first function that stuck out was Level1 and upon inspection this function is where we start. This function prints the Shopkeeper interface, and allows the user to interact by buying, selling, and viewing their inventory. 
+**Note:** Ghidra creates functions for use, and these functions can mostly be ignored, some of these functions are _start, FUN_00401020 (there could be multiple "FUN" functions and the numbers that follow are based on the offset ghidra loads them at).
 
-**Step 3:** To begin locating the bug, make sure to refactor variables as their purpose is seen because looking at variables with consistent names is far easier than looking at seemingly random variable names. 
+The first function that stuck out was Level1 and upon inspection this function is where we start. This function prints the Shopkeeper interface, and allows the user to interact by buying, selling, and viewing their inventory. 
 
-**Step 4:** After looking at the code, the bug was found in the buying portion of the Shopkeeper. The user is able to enter a character that has a value less than zero on the ASCII table.
+To begin locating the bug, make sure to refactor variables as their purpose is seen because looking at variables with consistent names is far easier than looking at seemingly random variable names. 
+
+After looking at the code, the bug was found in the buying portion of the Shopkeeper. The user is able to enter a character that has a value less than zero on the ASCII table. This will allow a user to buy a negative amount of the item derived from hex of entered character minus 0x30 (hex for zero).
 
 ![](https://github.com/tcmullin/CTFWriteups/blob/main/images/ShopkeepPart2.JPG)
 
-**Step 5:** To exploit the bug, navigate to the buy menu, select Oranges, and then enter a space character as the amount. This will leave the following in the users inventory: 
+To exploit the bug, navigate to the buy menu, select Oranges, and then enter a space character as the amount. This will leave the following in the users inventory: 
 
 ![](https://github.com/tcmullin/CTFWriteups/blob/main/images/ShopkeepExploitPart2.JPG)
 
-**Step 6:** Purchase The Key to the Flag and view the inventory to receive the flag.
+Purchase The Key to the Flag and view the inventory to receive the flag.
 
 # Shopkeeper: Part 3
 
 ## Shopkeeper: Part 3 Summary
 
-Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level2. After looking at this function, I noticed that the user must have exactly 19 coins.
+Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level2. After looking at this function, I noticed that the user must have exactly 19 coins after reading the flag obtained from part 2. The time is then printed and used to seed the ```rand()``` function. This will allow us to "predict the future" and know exactly what the gambler will choose as his guess from 0-9. The gambler will ask for the amount the user should bet then the user's guess, but the code does not discard the newline character, so the user must put all bet values and guesses one after another on the first "How much would you like to bet?" prompt. The next issue of note is that the user will need more than 55 coins to obtain the flag. Using "9" for the amount to bet and the generated list of random values we can make 4 bets and guesses to print the flag.
+
+## Shopkeeper Part 3 Walkthrough
+
+Analyze the functions in [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to find a function other than Level1 that seems interesting. I noticed that there was another function called Level2. 
+
+The Level2 function seemed to have functionality that was not reached during execution of Part 2. The condition needed to reach Level2 is having 19 coins after viewing the flag for Part 2, based on the decompilation of the function. 
+
+To obtain 119 coins by exploiting the bug used to previously obtain The Key to the Flag, the user must find a way to buy and sell a combination of oranges and apples using a single character each time. The solution I found was the following:
+
+Buy ' ' worth of oranges (0x20 - 0x30 = -0x10, or -16 in base 10)
+Buy '-' worth of oranges (0x2D - 0x30 = -0x03, or -3 in base 10)
+
+At this point the user has -19 oranges and 124 gold coins.
+
+Buy 3 Apples
+Sell 1 Apple
+
+This will leave the user with 119 gold coins. Perfect! This is what we need to reach the gambler.
+
+Buy 1 "The Key to the Flag" and view your inventory.
+
+Once here the following c code can find the first 20 gambler guesses (for this solution only 4 will be needed):
+
+```
+#inculde <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int n = 20; //Prints the first 20 gambler guesses.
+    
+    srand((unsigned) YOUR_TIME); //This value will be the time printed at the beginning of the gambler
+    /* Prints the first 20 gambler numbers in a range from 0-9*/
+    for( int i = 0; i < n; i++ ) {
+        printf("%d\n", rand() % 10 );
+    }
+    return(0);
+}
+```
+I will use a, b, c, and d to indicate first, second, third, and fourth number, respectively, generated by the code posted above. The amount to bet can only be one character, so some simple math can be done to find that 4 bets of 9 coins each will leave the user with 55 total coins (including the initial 19). This will be enough to beat the gambler.
+
+When attempting this problem during the competition, I initially had trouble with only being able to enter the amount for my bet and then the program exiting after printing the gambler's number. To understand why, I looked back through the code for this level, and noticed something particularly tricky. 
+
+The function was only calling getchar() twice, and not discarding the newline characters properly, so all of the bet values and guesses would need to go on the first line.
+
+Thus the final Shopkeeper answer was derived as:
+
+```
+How much would you like to bet?
+9a9b9c9d
+```
