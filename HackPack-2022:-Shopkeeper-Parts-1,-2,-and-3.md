@@ -330,3 +330,25 @@ The output before "Welcome to my Shop!" immediately resembles Base64 due to havi
 **Step 3:** Running the command ```strings decoded.txt | grep flag{``` will result in the first flag being printed. This is a preliminary search for a flag that could save time in searching through the disassembled code for a potential plaintext flag.
 
 # Shopkeeper: Part 2
+
+## Shopkeeper: Part 2 Summary
+
+Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I looked through the functions, ignoring the Ghidra generated functions (i.e. FUN_00401020, _start, _init, _fini, etc.), and noticed a function called Level1. After examining the decompiled code for this function, I saw that the bug was located in the buying section of the Shopkeeper. There was a failure to correctly identify valid digits, so we could buy negative amounts of items by using ASCII characters below 0 in hex ( 0x30 ). After selecting Buy ( 1 ) and Orange ( 2 ), when asked for an amount if a space is entered, the inventory will now contain 106 coins. Allowing The Key to the Flag to be purchased, and viewed from the inventory.
+
+## Shopkeeper Part 2 Walkthrough
+
+**Step 1:** Using [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) to disassemble the binary file of Shopkeeper, I examined the function titles in the Symbol Tree window to find interesting function names. 
+
+**Step 2:** The first function that stuck out was Level1 and upon inspection this function is where we start. This function prints the Shopkeeper interface, and allows the user to interact by buying, selling, and viewing their inventory. 
+
+**Step 3:** To begin locating the bug, make sure to refactor variables as their purpose is seen because looking at variables with consistent names is far easier than looking at seemingly random variable names. 
+
+**Step 4:** After looking at the code, the bug was found in the buying portion of the Shopkeeper. The user is able to enter a character that has a value less than zero on the ASCII table.
+
+![]()
+
+**Step 5:** To exploit the bug, navigate to the buy menu, select Oranges, and then enter a space character as the amount. This will leave the following in the users inventory: 
+
+![]()
+
+**Step 6:** Purchase The Key to the Flag and view the inventory to receive the flag.
