@@ -12,6 +12,8 @@ In order to inspect the code given in the totallynotinvasion.apk, I used [jadx](
 
 **Note:** In the toolbar of jadx-gui, there is a tool called _Deobfuscation_ (Default keyboard shortcut is Ctrl+Alt+D). This built-in feature made solving this challenge much easier by renaming classes and method signatures to single characters. The refactoring made traversing and understanding control flow simpler.
 
+![](https://github.com/tcmullin/CTFWriteups/blob/main/images/3NDURHOM3_Start.JPG)
+
 In the ```<action>``` tag, the class _Main Activity_ is where the program functionality is implemented. Looking through the _Main Activity_ class, I noticed the ```getInput()``` method uses the following call to validate a date:
 
 ```this.a.getText().toString().equals(new qg().c(pg.b().replaceAll("[^\\d]", "").substring(0,15), string))```
