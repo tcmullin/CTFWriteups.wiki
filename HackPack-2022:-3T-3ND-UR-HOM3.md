@@ -10,5 +10,5 @@ This was a medium difficulty, ```rev``` challenge, and was the second apk revers
 
 In order to inspect the code given in the totallynotinvasion.apk, I used [jadx](https://github.com/skylot/jadx). This will turn the apk into Java code. To begin inspection, the _Main Activity_ class is where the program functionality is implemented.
 
-Looking through the function _getInput()_
+Looking through the function ```getInput()```, I noticed that there is a string initialized to be equivalent to the string with the id: 
 
