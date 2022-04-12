@@ -42,6 +42,8 @@ Number of TuCo to send = 1
 
 The resulting string from both would be: "31415926511"
 
+[Burp Suite](https://portswigger.net/burp/communitydownload)'s Proxy tool called Intercept is perfect for catching and modifying all outgoing HTTP Request, and is how we will deploy our exploit.
+
 These steps in Burp Suite are as follows:
 
 Call to obtain the correct hash
