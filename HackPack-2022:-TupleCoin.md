@@ -4,7 +4,7 @@ This is a ```web``` challenge.
 
 ## TupleCoin Summary
 
-Navigating to the webpages robots.txt file, the relative address to the backup of the websites server code is listed here. Using the apps/bkups address downloads the python code complete with api calls and objects for transactions. Each verified transaction comes with a SHA-256 hash of the to account, from account, and tuco coin amount concatenated together in that order. TuCo's account number is the first nine digits of pi. Using [Burp Suite](https://portswigger.net/burp/communitydownload)'s Proxy tool called Intercept to modify outgoing HTTP calls, create a call to move tuco from account number 31415926, to account number 5, and number of tuco to move as 11. Then a Post /api/transaction/commit request will attempt to be sent to the server, but we will change the from account to 314159265, to account to be 1, and the amount to be 1. The response will have the flag.
+Navigating to the webpages robots.txt file, the relative address to the backup of the websites server code is listed here. Using the apps/bkups address downloads the python code complete with api calls and objects for transactions. Each verified transaction comes with a SHA-256 hash of the to account, from account, and tuco coin amount concatenated together in that order. TuCo's account number is the first nine digits of pi. Using [Burp Suite](https://portswigger.net/burp/communitydownload)'s Proxy tool called Intercept to modify outgoing HTTP calls, create a call to move tuco from account number 31415926, to account number 5, and number of tuco to move as 11. Then a Post /api/transaction/commit request will attempt to be sent to the server, but we will change the "from_acct" to 314159265, "to_acct" to be 1, and the "num_tuco" to be 1. The response will have the flag.
 
 ## TupleCoin Walkthrough 
 
@@ -19,9 +19,9 @@ Suppose we want to make an HTTP request from TuCo's account to ours, we would wa
 
 |Field | Value | Comment|
 |-----------------------| -------------|------------------------|
-|From account | 314159265 | TuCo's account |
-|To account | 1 | Our account |
-|Number of TuCo to send | 1 | |
+|from_acct | 314159265 | TuCo's account |
+|to_acct | 1 | Our account |
+|num_tuco | 1 | |
 
 With a string of: "31415926511"
 
@@ -29,16 +29,16 @@ The api call to certify only checks if the from account is equal to TuCo's accou
 
 |Field | Value | Comment|
 |-----------------------| -------------|------------------------|
-|From account | 31415926 | First 8 digits of pi|
-|To account | 5 | 9th digit of pi|
-|Number of TuCo to send | 11|
+|from_acct | 31415926 | First 8 digits of pi|
+|to_acct | 5 | 9th digit of pi|
+|num_tuco | 11|
 
 
 This would generate an identical hash as: 
 
-From account = 314159265 (First 9 digits of pi)
-To account = 1 (Our account number)
-Number of TuCo to send = 1
+from_acct = 314159265 (First 9 digits of pi)
+to_acct = 1 (Our account number)
+num_tuco  = 1
 
 The resulting string from both would be: "31415926511"
 
