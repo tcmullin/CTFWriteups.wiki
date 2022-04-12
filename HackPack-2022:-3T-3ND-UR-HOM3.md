@@ -21,7 +21,7 @@ In the ```<action>``` tag, the class _Main Activity_ is where the program functi
 This program can be rewritten in java following control flow, but before this we must find the value of the variable named string. The string variable is initialized to 
 ```getResources().getString(R.string.j_res_0x7f0e001e)```.
 
-This will get the string from the _strings.xml_ file with the name j_res_0x7f0e001e. Navigating to the Resources/resources.arsc/res/values we find the strings.xml file with the string yhkO4KngYmdADJ/VWZDQoQ== for the string retrieved by the above call.
+This will get the string from the _strings.xml_ file with the name j_res_0x7f0e001e. Navigating to the Resources/resources.arsc/res/values we find the strings.xml file with the string "yhkO4KngYmdADJ/VWZDQoQ==" for the string retrieved by the above call.
 
 Then, following the evaluation order, the below code can be constructed from the calls. Notice that the pg.b() is inlined into main. Main prints the value qg.c(...) would return to the ```.equals()``` call.
 
