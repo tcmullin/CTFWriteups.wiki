@@ -11,7 +11,7 @@ Navigating to the webpages robots.txt file, the relative address to the backup o
 
 When navigating through the web page to find clues, one was found in the Bug Bounty tab. This tab stated TuCo had a bug bounty for anyone who can use TuCo's account to send themselves money, the reward for completing this bug bounty is the flag. The clue lies on this page as well, where it is emphasized that TuCo _hates_ robots. In the webpage's robots.txt file, the relative address to the backup of the websites server code is listed here. 
 
-Using the apps/bkups address downloads the python code complete with api calls and objects for transactions. Each verified transaction comes with a SHA-256 hash of the to account, from account, and tuco coin amount concatenated together in that order. Then a call to commit is performed and the hash is recalculated and compared to the hash stored in the transaction to check for HTTP tampering.
+The apps/bkups relative address downloads the python code complete with api calls and objects for transactions. Each verified transaction comes with a SHA-256 hash of the to account, from account, and tuco coin amount concatenated together in that order. Then a call to commit is performed and the hash is recalculated and compared to the hash stored in the transaction to check for HTTP tampering.
 
 This is the exploit. If a string can be generated that is identical to the string that would be generated if the from account was TuCo's account number, then we would be able to spoof a verified transaction. 
 
@@ -25,7 +25,7 @@ Suppose we want to make an HTTP request from TuCo's account to ours, we would wa
 
 With a string of: "31415926511"
 
-The api call to certify only checks if the from account is equal to TuCo's account number of the first nine digits of pi. Thus the trick to obtain the correct hash is changing the bounad the desired numbers to the right one as follows:
+The api call to certify only checks if the from account is equal to TuCo's account number which is given as the first nine digits of pi. Thus the trick to obtain the correct hash is shifting the desired numbers to the right once as follows:
 
 |Field | Value | Comment|
 |-----------------------| -------------|------------------------|
