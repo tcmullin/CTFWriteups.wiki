@@ -66,6 +66,8 @@ public class totallynotinvasion {
     //This is qg.c()
     public static String c ( final String str1, final String str2 ) {
         try {
+
+            //Using the UTF 8 character set helps reduce results caused by differences between the default android.Base64.decode method and java.util's version of this method
             return new String( a( str1.getBytes( "UTF-8" ),
                     Base64.getDecoder().decode( str2.getBytes( StandardCharsets.UTF_8 ) ) ) );
         }
