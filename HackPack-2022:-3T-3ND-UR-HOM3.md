@@ -27,6 +27,8 @@ Then, following the evaluation order, the below code can be constructed from the
 
 In the method call to pg.b(), another string is stored in R at R.mipmap.nggyu, but finding the string referenced is simple. Double clicking "nggyu" in the window will take you directly to this value.
 
+Something to look for when transcribing code is differences in libraries used. For example, I did not have an Android SDK downloaded, so I used strictly java libraries to write this program. An inherit difference I noticed when doing this was that the android.util.Base64 was used as opposed to java.util.Base64. These functions do not take the same number of parameters. After looking through stack overflow posts, these functions _can_ decode differently, but using the .getBytes(StandardCharsets.UTF_8) can aid in reducing the chance of decoding differences. 
+
 ```
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
@@ -67,12 +69,10 @@ public class totallynotinvasion {
     public static String c ( final String str1, final String str2 ) {
         try {
 
-            //Using the UTF 8 character set helps reduce results caused by differences between the default android.Base64.decode method and java.util's version of this method
             return new String( a( str1.getBytes( "UTF-8" ),
                     Base64.getDecoder().decode( str2.getBytes( StandardCharsets.UTF_8 ) ) ) );
         }
         catch ( final Exception e ) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
             return str2;
         }
@@ -80,7 +80,6 @@ public class totallynotinvasion {
     
     //This is qg.a()
     private static byte[] a ( final byte[] bArr, final byte[] bArr2 ) {
-        // TODO Auto-generated method stub
         try {
             final String str = new String( bArr );
             System.out.println( bArr2.length );
